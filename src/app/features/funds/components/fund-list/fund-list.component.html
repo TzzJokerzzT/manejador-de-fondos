@@ -1,0 +1,31 @@
+<section class="funds-section">
+  <header class="section-header">
+    <h2>Fondos Disponibles</h2>
+    <p>Selecciona un fondo para suscribirte</p>
+  </header>
+
+  @if (loading) {
+    <div class="loading-container">
+      <div class="loading-spinner"></div>
+      <p>Cargando fondos...</p>
+    </div>
+  } @else {
+    <div class="funds-grid">
+      @for (fund of funds; track fund.id) {
+        <app-fund-card
+          [fund]="fund"
+          [isSubscribed]="isSubscribed(fund.id)"
+          (subscribe)="onSubscribe($event)"
+        />
+      }
+    </div>
+  }
+</section>
+
+@if (showSubscriptionModal && selectedFund) {
+  <app-subscription-modal
+    [fund]="selectedFund"
+    (close)="closeModal()"
+    (subscribed)="onSubscribed()"
+  />
+}

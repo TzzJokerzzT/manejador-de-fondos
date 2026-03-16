@@ -1,0 +1,15 @@
+<div class="toast-container">
+  @if (notifications$ | async; as notifications) {
+    @for (notification of notifications; track notification.id) {
+      <div class="toast" [ngClass]="notification.tipo">
+        <div class="toast-icon" [ngClass]="getIconClass(notification.tipo)">
+          {{ getIcon(notification.tipo) }}
+        </div>
+        <p class="toast-message">{{ notification.mensaje }}</p>
+        <button class="toast-close" (click)="dismiss(notification.id)">
+          &times;
+        </button>
+      </div>
+    }
+  }
+</div>

@@ -1,0 +1,49 @@
+<section class="subscriptions-section">
+  <header class="section-header">
+    <h2>Mis Suscripciones</h2>
+    @if (user$ | async; as user) {
+      <div class="balance-info">
+        <span class="label">Saldo disponible:</span>
+        <span class="value">COP {{ user.saldo | number:'1.0-0':'es-CO' }}</span>
+      </div>
+    }
+  </header>
+
+  @if (user$ | async; as user) {
+    @if (user.suscripciones.length === 0) {
+      <div class="empty-state">
+        <div class="empty-icon">📊</div>
+        <p>No tienes suscripciones activas</p>
+        <span>Suscríbete a un fondo para comenzar a invertir</span>
+      </div>
+    } @else {
+      <div class="subscriptions-list">
+        @for (sub of user.suscripciones; track sub.fondoId) {
+          <div class="subscription-card">
+            <div class="subscription-info">
+              <h3 class="fund-name">{{ sub.fondoNombre }}</h3>
+              <div class="subscription-details">
+                <span class="amount">COP {{ sub.monto | number:'1.0-0':'es-CO' }}</span>
+                <span class="date">Desde: {{ formatDate(sub.fechaSuscripcion) }}</span>
+                <span class="notification" [class.email]="sub.notificacion === 'email'" [class.sms]="sub.notificacion === 'sms'">
+                  {{ sub.notificacion | uppercase }}
+                </span>
+              </div>
+            </div>
+            <button class="btn-cancel" (click)="onCancel(sub.fondoId)">
+              Cancelar
+            </button>
+          </div>
+        }
+      </div>
+    }
+  }
+</section>
+
+@if (showCancelModal && subscriptionToCancel) {
+  <app-cancel-confirm-modal
+    [subscription]="subscriptionToCancel"
+    (confirm)="confirmCancel()"
+    (cancel)="closeCancelModal()"
+  />
+}

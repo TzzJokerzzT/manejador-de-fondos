@@ -1,0 +1,75 @@
+<section class="transactions-section">
+  <header class="section-header">
+    <h2>Historial de Transacciones</h2>
+    <p>Registro de todas tus operaciones</p>
+  </header>
+
+  @if (transactions$ | async; as transactions) {
+    @if (transactions.length === 0) {
+      <div class="empty-state">
+        <div class="empty-icon">📋</div>
+        <p>No hay transacciones registradas</p>
+        <span>Las transacciones aparecerán aquí cuando te suscribas o canceles fondos</span>
+      </div>
+    } @else {
+      <!-- Tabla para desktop -->
+      <div class="table-container">
+        <table class="transactions-table">
+          <thead>
+            <tr>
+              <th>Tipo</th>
+              <th>Fondo</th>
+              <th>Fecha</th>
+              <th>Monto</th>
+              <th>Notificación</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (txn of transactions; track txn.id) {
+              <tr>
+                <td>
+                  <span class="type-badge" [ngClass]="getTypeClass(txn.tipo)">
+                    {{ getTypeLabel(txn.tipo) }}
+                  </span>
+                </td>
+                <td class="fund-name">{{ txn.fondoNombre }}</td>
+                <td class="date">{{ formatDate(txn.fecha) }}</td>
+                <td class="amount" [class.positive]="txn.tipo === 'cancelacion'" [class.negative]="txn.tipo === 'apertura'">
+                  {{ txn.tipo === 'apertura' ? '-' : '+' }} COP {{ txn.monto | number:'1.0-0':'es-CO' }}
+                </td>
+                <td>
+                  <span class="notification-badge" [class.email]="txn.notificacion === 'email'" [class.sms]="txn.notificacion === 'sms'">
+                    {{ txn.notificacion | uppercase }}
+                  </span>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Cards para móvil -->
+      <div class="cards-container">
+        @for (txn of transactions; track txn.id) {
+          <div class="transaction-card">
+            <div class="card-header">
+              <span class="type-badge" [ngClass]="getTypeClass(txn.tipo)">
+                {{ getTypeLabel(txn.tipo) }}
+              </span>
+              <span class="notification-badge" [class.email]="txn.notificacion === 'email'" [class.sms]="txn.notificacion === 'sms'">
+                {{ txn.notificacion | uppercase }}
+              </span>
+            </div>
+            <h3 class="fund-name">{{ txn.fondoNombre }}</h3>
+            <div class="card-footer">
+              <span class="date">{{ formatDate(txn.fecha) }}</span>
+              <span class="amount" [class.positive]="txn.tipo === 'cancelacion'" [class.negative]="txn.tipo === 'apertura'">
+                {{ txn.tipo === 'apertura' ? '-' : '+' }} COP {{ txn.monto | number:'1.0-0':'es-CO' }}
+              </span>
+            </div>
+          </div>
+        }
+      </div>
+    }
+  }
+</section>

@@ -1,0 +1,86 @@
+<div class="modal-overlay" (click)="onOverlayClick($event)">
+  <div class="modal-content">
+    <header class="modal-header">
+      <h2>Suscribirse a Fondo</h2>
+      <button class="btn-close" (click)="onClose()" type="button">
+        &times;
+      </button>
+    </header>
+
+    <div class="fund-info">
+      <div class="fund-name">{{ fund.nombre }}</div>
+      <div class="fund-details">
+        <span class="category" [class.fpv]="fund.categoria === 'FPV'" [class.fic]="fund.categoria === 'FIC'">
+          {{ fund.categoria }}
+        </span>
+        <span class="minimum">Mínimo: COP {{ fund.montoMinimo | number:'1.0-0':'es-CO' }}</span>
+      </div>
+    </div>
+
+    <div class="user-balance">
+      <span class="label">Tu saldo disponible:</span>
+      <span class="value">COP {{ userBalance | number:'1.0-0':'es-CO' }}</span>
+    </div>
+
+    @if (errorMessage) {
+      <div class="error-message">
+        {{ errorMessage }}
+      </div>
+    }
+
+    <form [formGroup]="subscriptionForm" (ngSubmit)="onSubmit()">
+      <div class="form-group">
+        <label for="monto">Monto a invertir (COP)</label>
+        <input
+          type="number"
+          id="monto"
+          formControlName="monto"
+          [min]="fund.montoMinimo"
+          placeholder="Ingrese el monto"
+        />
+        @if (montoControl?.touched && montoControl?.errors) {
+          <span class="field-error">
+            @if (montoControl?.errors?.['required']) {
+              El monto es requerido
+            } @else if (montoControl?.errors?.['min']) {
+              El monto mínimo es COP {{ fund.montoMinimo | number:'1.0-0':'es-CO' }}
+            }
+          </span>
+        }
+      </div>
+
+      <div class="form-group">
+        <label>Método de notificación</label>
+        <div class="notification-options">
+          <label class="radio-option">
+            <input type="radio" formControlName="notificacion" value="email" />
+            <span class="radio-label">
+              <span class="radio-icon">&#64;</span>
+              Email
+            </span>
+          </label>
+          <label class="radio-option">
+            <input type="radio" formControlName="notificacion" value="sms" />
+            <span class="radio-label">
+              <span class="radio-icon">SMS</span>
+              SMS
+            </span>
+          </label>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn-cancel" (click)="onClose()" [disabled]="isSubmitting">
+          Cancelar
+        </button>
+        <button type="submit" class="btn-confirm" [disabled]="isSubmitting">
+          @if (isSubmitting) {
+            Procesando...
+          } @else {
+            Confirmar Suscripción
+          }
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

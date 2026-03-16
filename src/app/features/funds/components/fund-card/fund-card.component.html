@@ -1,0 +1,25 @@
+<div class="fund-card" [class.subscribed]="isSubscribed">
+  <div class="fund-header">
+    <span class="fund-id">#{{ fund.id }}</span>
+    <span class="fund-category" [ngClass]="getCategoryClass()">{{ fund.categoria }}</span>
+  </div>
+  
+  <h3 class="fund-name">{{ fund.nombre }}</h3>
+  
+  <div class="fund-details">
+    <div class="fund-minimum">
+      <span class="label">Monto mínimo</span>
+      <span class="value">COP {{ fund.montoMinimo | number:'1.0-0':'es-CO' }}</span>
+    </div>
+  </div>
+  
+  <div class="fund-actions">
+    @if (isSubscribed) {
+      <span class="subscribed-badge">Suscrito</span>
+    } @else {
+      <button class="btn-subscribe" (click)="onSubscribe()">
+        Suscribirse
+      </button>
+    }
+  </div>
+</div>

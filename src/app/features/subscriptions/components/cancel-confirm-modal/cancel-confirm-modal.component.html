@@ -1,0 +1,42 @@
+<div class="modal-overlay" (click)="onOverlayClick($event)">
+  <div class="modal-content">
+    <div class="modal-icon">
+      <span class="warning-icon">!</span>
+    </div>
+    
+    <h2>Cancelar Suscripción</h2>
+    
+    <p class="modal-message">
+      ¿Está seguro que desea cancelar su suscripción al fondo
+      <strong>{{ subscription.fondoNombre }}</strong>?
+    </p>
+
+    <div class="refund-info">
+      <span class="label">Se le devolverá:</span>
+      <span class="value">COP {{ subscription.monto | number:'1.0-0':'es-CO' }}</span>
+    </div>
+
+    <div class="modal-actions">
+      <button 
+        type="button" 
+        class="btn-cancel" 
+        (click)="onCancel()"
+        [disabled]="isProcessing"
+      >
+        No, mantener
+      </button>
+      <button 
+        type="button" 
+        class="btn-confirm" 
+        (click)="onConfirm()"
+        [disabled]="isProcessing"
+      >
+        @if (isProcessing) {
+          Procesando...
+        } @else {
+          Sí, cancelar
+        }
+      </button>
+    </div>
+  </div>
+</div>

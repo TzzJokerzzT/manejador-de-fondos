@@ -1,0 +1,36 @@
+<header class="main-header">
+  <div class="header-container">
+    <div class="header-brand">
+      <a routerLink="/" class="logo">
+        <span class="logo-icon">BTG</span>
+        <span class="logo-text">Fondos</span>
+      </a>
+    </div>
+
+    <button class="menu-toggle" (click)="toggleMenu()" [class.active]="isMenuOpen">
+      <span class="hamburger"></span>
+    </button>
+
+    <nav class="header-nav" [class.open]="isMenuOpen">
+      <a routerLink="/fondos" routerLinkActive="active" (click)="closeMenu()">
+        Fondos
+      </a>
+      <a routerLink="/suscripciones" routerLinkActive="active" (click)="closeMenu()">
+        Mis Suscripciones
+      </a>
+      <a routerLink="/historial" routerLinkActive="active" (click)="closeMenu()">
+        Historial
+      </a>
+    </nav>
+
+    @if (user$ | async; as user) {
+      <div>
+        <span>{{ user.nombre }}</span>
+      </div>
+      <div class="header-balance">
+        <span class="balance-label">Saldo</span>
+        <span class="balance-value">COP {{ user.saldo | number:'1.0-0':'es-CO' }}</span>
+      </div>
+    }
+  </div>
+</header>
